@@ -1,0 +1,149 @@
+package com.mustafa.uservault.ui.feature.display.component
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.mustafa.uservault.R
+import com.mustafa.uservault.ui.designsystem.component.Card
+import com.mustafa.uservault.ui.designsystem.component.Icon
+import com.mustafa.uservault.ui.designsystem.component.Text
+import com.mustafa.uservault.ui.designsystem.theme.Theme
+import com.mustafa.uservault.ui.feature.display.UserUiModel
+
+@Composable
+fun UserCard(
+    user: UserUiModel,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .background(
+                        brush = Brush.linearGradient(
+                            colors = listOf(
+                                Theme.colors.blueAccent.copy(alpha = 0.2f),
+                                Theme.colors.oceanBlue.copy(alpha = 0.2f)
+                            )
+                        ),
+                        shape = RoundedCornerShape(12.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_person),
+                    contentDescription = null,
+                    tint = Theme.colors.blueAccent,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = user.name,
+                    style = Theme.textStyle.title.medium,
+                    color = Theme.colors.textPrimary
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = ImageVector.vectorResource(R.drawable.ic_job),
+                        contentDescription = null,
+                        tint = Theme.colors.blueAccent,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Text(
+                        text = user.jobTitle,
+                        style = Theme.textStyle.body.small,
+                        color = Theme.colors.textSecondary
+                    )
+                }
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(R.drawable.ic_age),
+                            contentDescription = null,
+                            tint = Theme.colors.blueAccent,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = "${user.age} years",
+                            style = Theme.textStyle.body.small,
+                            color = Theme.colors.textSecondary
+                        )
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(
+                                if (user.gender == "Male") R.drawable.ic_male
+                                else if (user.gender == "Female") R.drawable.ic_female
+                                else R.drawable.ic_person
+                            ),
+                            contentDescription = null,
+                            tint = Theme.colors.blueAccent,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = user.gender,
+                            style = Theme.textStyle.body.small,
+                            color = Theme.colors.textSecondary
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun UserCardPreview() {
+    UserCard(
+        user = UserUiModel(2, "Sara Ahmed", 25, "UI/UX Designer", "Female"),
+    )
+}

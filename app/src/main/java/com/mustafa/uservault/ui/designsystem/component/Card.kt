@@ -16,11 +16,11 @@ import com.mustafa.uservault.ui.designsystem.theme.Theme
 fun Card(
     modifier: Modifier = Modifier,
     shape: Shape = CardDefaults.shape,
+    border: BorderStroke? = null,
+    elevation: CardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     colors: CardColors = CardDefaults.cardColors(
         containerColor = Theme.colors.surface
     ),
-    elevation: CardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-    border: BorderStroke? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(

@@ -1,3 +1,4 @@
 <resources>
-    <string name="app_name">UserVault</string>
+    <string name="app_name" translatable="false">UserVault</string>
+    <string name="loading">Loading</string>
 </resources>

@@ -29,21 +29,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mustafa.uservault.R
 import com.mustafa.uservault.ui.designsystem.component.Button
 import com.mustafa.uservault.ui.designsystem.component.Card
-import com.mustafa.uservault.ui.designsystem.component.CircularProgressIndicator
 import com.mustafa.uservault.ui.designsystem.component.Icon
 import com.mustafa.uservault.ui.designsystem.component.OutlinedButton
 import com.mustafa.uservault.ui.designsystem.component.SnackbarHost
 import com.mustafa.uservault.ui.designsystem.component.Text
 import com.mustafa.uservault.ui.designsystem.theme.Theme
+import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.input.component.GenderOption
 import com.mustafa.uservault.ui.feature.input.component.InputTextField
-import com.mustafa.uservault.ui.feature.input.component.WelcomeIngredientText
+import com.mustafa.uservault.ui.designsystem.component.IngredientText
+import com.mustafa.uservault.ui.designsystem.component.LoadingIcon
 import kotlinx.coroutines.delay
 
 @Composable
@@ -95,7 +97,10 @@ fun InputContent(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        WelcomeIngredientText()
+        IngredientText(
+            modifier = Modifier.padding(vertical = 24.dp),
+            title = "Add New User"
+        )
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -194,7 +199,10 @@ fun InputContent(
             shape = RoundedCornerShape(12.dp)
         ) {
             when {
-                uiState.isLoading -> CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                uiState.isLoading -> LoadingIcon(
+                    modifier = Modifier.size(30.dp),
+                    color = Theme.colors.blueAccent
+                )
 
                 else -> {
                     Icon(
@@ -224,7 +232,7 @@ fun InputContent(
                 width = 2.dp, color = if (!uiState.isLoading) Theme.colors.outlinedButtonBorder
                 else Theme.colors.outlinedButtonBorderDisabled
             ),
-            shape = RoundedCornerShape(12.dp) // إضافة rounded corners للزر
+            shape = RoundedCornerShape(12.dp)
         ) {
             Text(
                 "View All Users",
@@ -271,6 +279,40 @@ fun InputContent(
             errorMessage = uiState.errorMessage,
             onDismissErrorMessage = onDismissErrorMessage,
         )
+    }
+}
+
+@Preview(name = "inputScreen", showBackground = true)
+@Composable
+private fun InputScreenPreview() {
+    UserVaultTheme(isDarkTheme = false) {
+        InputScreen(onNavigateToDisplay = {})
+    }
+}
+
+@Preview(name = "inputScreen", showBackground = true)
+@Composable
+private fun InputScreenLoadingPreview() {
+    UserVaultTheme(isDarkTheme = false) {
+        InputContent(
+            uiState = InputUiState(isLoading = true),
+            onNameChanged = { },
+            onAgeChanged = { },
+            onJobTitleChanged = { },
+            onGenderSelected = { },
+            onSaveUser = { },
+            onNavigateToDisplay = { },
+            onDismissErrorMessage = { },
+            onDismissSuccessMessage = { },
+        )
+    }
+}
+
+@Preview(name = "inputScreen", showBackground = true)
+@Composable
+private fun InputScreenDarkPreview() {
+    UserVaultTheme(isDarkTheme = true) {
+        InputScreen(onNavigateToDisplay = {})
     }
 }
 
