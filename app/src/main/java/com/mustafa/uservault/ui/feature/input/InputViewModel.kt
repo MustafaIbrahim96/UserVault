@@ -3,12 +3,14 @@ package com.mustafa.uservault.ui.feature.input
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+
 @HiltViewModel
 class InputViewModel @Inject constructor() : ViewModel() {
 
@@ -38,15 +40,17 @@ class InputViewModel @Inject constructor() : ViewModel() {
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
-
+            delay(timeMillis = 1000)
             // TODO: Call SaveUserUseCase
 
-            _uiState.update { it.copy(
-                isLoading = false,
-                isSaved = true,
-            )}
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    isSaved = true,
+                )
+            }
 
-            kotlinx.coroutines.delay(500)
+            delay(500)
         }
     }
 
@@ -64,6 +68,7 @@ class InputViewModel @Inject constructor() : ViewModel() {
                     _uiState.update { it.copy(ageError = "Age is required") }
                     isValid = false
                 }
+
                 age.toIntOrNull()?.let { it !in 1..150 } ?: true -> {
                     _uiState.update { it.copy(ageError = "Enter valid age (1-150)") }
                     isValid = false
