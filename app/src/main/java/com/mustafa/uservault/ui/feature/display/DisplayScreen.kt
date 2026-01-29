@@ -37,6 +37,7 @@ import com.mustafa.uservault.ui.designsystem.component.Text
 import com.mustafa.uservault.ui.designsystem.theme.Theme
 import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.display.component.UserCard
+import com.mustafa.uservault.ui.model.UserUiModel
 
 @Composable
 fun DisplayScreen(
@@ -201,11 +202,11 @@ private fun DisplayScreenEmptyPreview() {
 @Composable
 private fun DisplayScreenWithUsersPreview() {
     val mockUsers = listOf(
-        UserUiModel(1, "Ahmed Mohamed", 28, "Android Developer", "Male"),
-        UserUiModel(2, "Sara Ahmed", 25, "UI/UX Designer", "Female"),
-        UserUiModel(3, "Mohamed Ali", 30, "Backend Developer", "Male"),
-        UserUiModel(4, "Nour Hassan", 27, "Product Manager", "Female"),
-        UserUiModel(5, "Youssef Ibrahim", 32, "DevOps Engineer", "Male")
+        UserUiModel(1, "Ahmed Mohamed", "28", "Android Developer", "Male"),
+        UserUiModel(2, "Sara Ahmed", "25", "UI/UX Designer", "Female"),
+        UserUiModel(3, "Mohamed Ali", "30", "Backend Developer", "Male"),
+        UserUiModel(4, "Nour Hassan", "27", "Product Manager", "Female"),
+        UserUiModel(5, "Youssef Ibrahim", "32", "DevOps Engineer", "Male")
     )
 
     UserVaultTheme {
