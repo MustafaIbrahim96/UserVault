@@ -37,19 +37,8 @@ captures/
 
 # IntelliJ
 *.iml
-.idea/workspace.xml
-.idea/tasks.xml
-.idea/gradle.xml
-.idea/assetWizardSettings.xml
-.idea/dictionaries
-.idea/libraries
-.idea/jarRepositories.xml
-.idea/caches
-.idea/modules.xml
-.idea/navEditor.xml
-.idea/.name
-.idea/deploymentTargetDropDown.xml
-.idea/migrations.xml
+.idea
+
 # Keep these IntelliJ files (optional - comment out if you want to ignore them too)
 # .idea/compiler.xml
 # .idea/misc.xml
