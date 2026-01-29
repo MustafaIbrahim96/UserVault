@@ -217,41 +217,6 @@ private fun DisplayScreenWithUsersPreview() {
     }
 }
 
-
-@Preview(name = "User Card", showBackground = true)
-@Composable
-private fun UserCardPreview() {
-    UserVaultTheme {
-        UserCard(
-            user = UserUiModel(
-                id = 1,
-                name = "Ahmed Mohamed",
-                age = 28,
-                jobTitle = "Senior Android Developer",
-                gender = "Male"
-            )
-        )
-    }
-}
-
-
-@Preview(name = "User Card - Female", showBackground = true)
-@Composable
-private fun UserCardFemalePreview() {
-    UserVaultTheme {
-        UserCard(
-            user = UserUiModel(
-                id = 2,
-                name = "Sara Ahmed",
-                age = 25,
-                jobTitle = "UI/UX Designer",
-                gender = "Female"
-            )
-        )
-    }
-}
-
-
 @Preview(name = "Empty State", showBackground = true)
 @Composable
 private fun EmptyStatePreview() {

@@ -24,6 +24,7 @@ import com.mustafa.uservault.ui.designsystem.component.Card
 import com.mustafa.uservault.ui.designsystem.component.Icon
 import com.mustafa.uservault.ui.designsystem.component.Text
 import com.mustafa.uservault.ui.designsystem.theme.Theme
+import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.display.UserUiModel
 
 @Composable
@@ -140,10 +141,34 @@ fun UserCard(
     }
 }
 
-@Preview
+@Preview(name = "User Card", showBackground = true)
 @Composable
 private fun UserCardPreview() {
-    UserCard(
-        user = UserUiModel(2, "Sara Ahmed", 25, "UI/UX Designer", "Female"),
-    )
+    UserVaultTheme {
+        UserCard(
+            user = UserUiModel(
+                id = 1,
+                name = "Ahmed Mohamed",
+                age = 28,
+                jobTitle = "Senior Android Developer",
+                gender = "Male"
+            )
+        )
+    }
+}
+
+@Preview(name = "User Card - Female", showBackground = true)
+@Composable
+private fun UserCardFemalePreview() {
+    UserVaultTheme {
+        UserCard(
+            user = UserUiModel(
+                id = 2,
+                name = "Sara Ahmed",
+                age = 25,
+                jobTitle = "UI/UX Designer",
+                gender = "Female"
+            )
+        )
+    }
 }
