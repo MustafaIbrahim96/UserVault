@@ -2,8 +2,9 @@ package com.mustafa.uservault.ui.feature.input
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mustafa.uservault.domain.model.User
+import com.mustafa.uservault.domain.usecase.SaveUserUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,7 +13,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class InputViewModel @Inject constructor() : ViewModel() {
+class InputViewModel @Inject constructor(
+    private val saveUserUseCase: SaveUserUseCase
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(InputUiState())
     val uiState: StateFlow<InputUiState> = _uiState.asStateFlow()
@@ -40,17 +43,32 @@ class InputViewModel @Inject constructor() : ViewModel() {
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
-            delay(timeMillis = 1000)
-            // TODO: Call SaveUserUseCase
+            try {
+                val user = with(_uiState.value) {
+                    User(
+                        name = name,
+                        age = age.toInt(),
+                        jobTitle = jobTitle,
+                        gender = gender
+                    )
+                }
 
-            _uiState.update {
-                it.copy(
-                    isLoading = false,
-                    isSaved = true,
-                )
+                saveUserUseCase(user)
+
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        isSaved = true,
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = "Failed to save user: ${e.message}"
+                    )
+                }
             }
-
-            delay(500)
         }
     }
 
@@ -94,8 +112,8 @@ class InputViewModel @Inject constructor() : ViewModel() {
     }
 
     fun dismissSuccessMessage() {
+        _uiState.update { it.copy(isSaved = false) }
         clearForm()
-
     }
 
     fun dismissErrorMessage() {
