@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -41,6 +42,7 @@ import com.mustafa.uservault.ui.designsystem.component.OutlinedButton
 import com.mustafa.uservault.ui.designsystem.component.SnackbarHost
 import com.mustafa.uservault.ui.designsystem.component.Text
 import com.mustafa.uservault.ui.designsystem.theme.Theme
+import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.input.component.GenderOption
 import com.mustafa.uservault.ui.feature.input.component.InputTextField
 import com.mustafa.uservault.ui.feature.input.component.WelcomeIngredientText
@@ -271,6 +273,22 @@ fun InputContent(
             errorMessage = uiState.errorMessage,
             onDismissErrorMessage = onDismissErrorMessage,
         )
+    }
+}
+
+@Preview(name = "inputScreen", showBackground = true)
+@Composable
+private fun InputScreenPreview() {
+    UserVaultTheme(isDarkTheme = false) {
+        InputScreen(onNavigateToDisplay = {})
+    }
+}
+
+@Preview(name = "inputScreen", showBackground = true)
+@Composable
+private fun InputScreenDarkPreview() {
+    UserVaultTheme(isDarkTheme = true) {
+        InputScreen(onNavigateToDisplay = {})
     }
 }
 
