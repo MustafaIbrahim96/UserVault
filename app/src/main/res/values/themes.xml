@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- splash screen-->
+    <style name="Theme.UserVault.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/img_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.UserVault</item>
+    </style>
+
     <style name="Theme.UserVault" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>
