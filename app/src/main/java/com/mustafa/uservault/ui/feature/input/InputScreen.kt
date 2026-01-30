@@ -37,6 +37,8 @@ import com.mustafa.uservault.R
 import com.mustafa.uservault.ui.designsystem.component.Button
 import com.mustafa.uservault.ui.designsystem.component.Card
 import com.mustafa.uservault.ui.designsystem.component.Icon
+import com.mustafa.uservault.ui.designsystem.component.IngredientText
+import com.mustafa.uservault.ui.designsystem.component.LoadingIcon
 import com.mustafa.uservault.ui.designsystem.component.OutlinedButton
 import com.mustafa.uservault.ui.designsystem.component.SnackbarHost
 import com.mustafa.uservault.ui.designsystem.component.Text
@@ -44,13 +46,13 @@ import com.mustafa.uservault.ui.designsystem.theme.Theme
 import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.input.component.GenderOption
 import com.mustafa.uservault.ui.feature.input.component.InputTextField
-import com.mustafa.uservault.ui.designsystem.component.IngredientText
-import com.mustafa.uservault.ui.designsystem.component.LoadingIcon
+import com.mustafa.uservault.ui.feature.input.component.ThemeSwitch
 import kotlinx.coroutines.delay
 
 @Composable
 fun InputScreen(
-    onNavigateToDisplay: () -> Unit, viewModel: InputViewModel = hiltViewModel()
+    onNavigateToDisplay: () -> Unit,
+    viewModel: InputViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -97,6 +99,14 @@ fun InputContent(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 16.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            ThemeSwitch()
+        }
         IngredientText(
             modifier = Modifier.padding(vertical = 24.dp),
             title = "Add New User"
