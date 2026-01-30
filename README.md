@@ -19,13 +19,13 @@ UserVault is a modern Android application built to showcase best practices in na
 | Light Theme | Dark Theme |
 | :---: | :---: |
 | **Input Screen** | **Input Screen** |
-| ![Input Screen Light](screenshots/input_light.png) | ![Input Screen Dark](screenshots/input_dark.png) |
+| ![Input Screen Light](screenshots/input_light.jpeg) | ![Input Screen Dark](screenshots/input_dark.jpeg) |
 | **Display Screen** | **Display Screen** |
-| ![Display Screen Light](screenshots/display_light.png) | ![Display Screen Dark](screenshots/display_dark.png) |
+| ![Display Screen Light](screenshots/display_light.jpeg) | ![Display Screen Dark](screenshots/display_dark.jpeg) |
 | **Settings Screen** | **Settings Screen** |
-| ![Settings Screen Light](screenshots/settings_light.png) | ![Settings Screen Dark](screenshots/settings_dark.png) |
+| ![Settings Screen Light](screenshots/settings_light.jpeg) | ![Settings Screen Dark](screenshots/settings_dark.jpeg) |
 | **Empty State** | **Empty State** |
-| ![Empty State Light](screenshots/empty_state.jpg) | *Coming soon* |
+| ![Empty State Light](screenshots/empty_state.jpeg) | *Coming soon* |
 
 ## 🛠 Technical Stack
 
