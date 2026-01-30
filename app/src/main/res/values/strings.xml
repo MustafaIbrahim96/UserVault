@@ -30,4 +30,6 @@
     <string name="no_users_yet">No Users Yet</string>
     <string name="add_new_user_to_start">Add your first user to get started</string>
     <string name="years">Years</string>
+    <string name="back">Back</string>
+    <string name="change_language">Change Language</string>
 </resources>

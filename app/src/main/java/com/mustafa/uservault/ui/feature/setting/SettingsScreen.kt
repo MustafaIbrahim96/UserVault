@@ -3,7 +3,6 @@ package com.mustafa.uservault.ui.feature.setting
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -36,11 +35,11 @@ import com.mustafa.uservault.ui.designsystem.component.Card
 import com.mustafa.uservault.ui.designsystem.component.Icon
 import com.mustafa.uservault.ui.designsystem.component.IconButton
 import com.mustafa.uservault.ui.designsystem.component.IngredientText
-import com.mustafa.uservault.ui.designsystem.component.RadioButton
 import com.mustafa.uservault.ui.designsystem.component.Text
 import com.mustafa.uservault.ui.designsystem.theme.Theme
 import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.input.component.ThemeSwitch
+import com.mustafa.uservault.ui.feature.setting.dialog.LanguageSelectionDialog
 import com.mustafa.uservault.ui.feature.theme.SettingsViewModel
 
 @Composable
@@ -86,7 +85,7 @@ fun SettingsContent(
             IconButton(onClick = onNavigateBack) {
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.ic_back),
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.back),
                     tint = Theme.colors.blueAccent
                 )
             }
@@ -94,7 +93,7 @@ fun SettingsContent(
 
         IngredientText(
             modifier = Modifier.padding(vertical = 24.dp),
-            title = "Settings"
+            title =stringResource(R.string.settings)
         )
 
         Card(
@@ -121,12 +120,12 @@ fun SettingsContent(
                     )
                     Column {
                         Text(
-                            text = "Dark Mode",
+                            text = stringResource(R.string.dark_mode),
                             style = Theme.textStyle.title.medium,
                             color = Theme.colors.textPrimary
                         )
                         Text(
-                            text = if (isDarkMode) "Enabled" else "Disabled",
+                            text = if (isDarkMode) stringResource(R.string.enabled) else stringResource(R.string.disabled),
                             style = Theme.textStyle.body.small,
                             color = Theme.colors.textSecondary
                         )
@@ -175,7 +174,7 @@ fun SettingsContent(
                 }
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.ic_language),
-                    contentDescription = "Change language",
+                    contentDescription =stringResource(R.string.change_language),
                     tint = Theme.colors.textSecondary
                 )
             }
@@ -196,76 +195,6 @@ fun SettingsContent(
             onDismiss = { showLanguageDialog = false }
         )
     }
-}
-
-@Composable
-fun LanguageSelectionDialog(
-    currentLanguage: Language,
-    onLanguageSelected: (Language) -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Theme.colors.surface,
-        title = {
-            Text(
-                text = "Select Language",
-                style = Theme.textStyle.title.large,
-                color = Theme.colors.textPrimary
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Language.entries.forEach { language ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp)
-                            .clickable { onLanguageSelected(language) },
-                        border = if (language == currentLanguage) {
-                            BorderStroke(2.dp, Theme.colors.blueAccent)
-                        } else {
-                            BorderStroke(1.dp, Theme.colors.outlinedButtonBorder)
-                        }
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = language.displayName,
-                                style = Theme.textStyle.body.large,
-                                color = if (language == currentLanguage) {
-                                    Theme.colors.blueAccent
-                                } else {
-                                    Theme.colors.textPrimary
-                                }
-                            )
-                            RadioButton(
-                                selected = language == currentLanguage,
-                                onClick = { onLanguageSelected(language) }
-                            )
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            androidx.compose.material3.TextButton(onClick = onDismiss) {
-                Text(
-                    text = "Cancel",
-                    style = Theme.textStyle.body.medium,
-                    color = Theme.colors.blueAccent
-                )
-            }
-        }
-    )
 }
 
 @Preview(showBackground = true)

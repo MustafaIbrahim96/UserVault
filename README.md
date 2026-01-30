@@ -16,16 +16,16 @@ UserVault is a modern Android application built to showcase best practices in na
 
 ## 📸 Screenshots
 
-| Light Theme | Dark Theme |
-| :---: | :---: |
-| **Input Screen** | **Input Screen** |
-| ![Input Screen Light](screenshots/input_light.jpeg) | ![Input Screen Dark](screenshots/input_dark.jpeg) |
-| **Display Screen** | **Display Screen** |
-| ![Display Screen Light](screenshots/display_light.jpeg) | ![Display Screen Dark](screenshots/display_dark.jpeg) |
-| **Settings Screen** | **Settings Screen** |
-| ![Settings Screen Light](screenshots/settings_light.jpeg) | ![Settings Screen Dark](screenshots/settings_dark.jpeg) |
-| **Empty State** | **Empty State** |
-| ![Empty State Light](screenshots/empty_state.jpeg) | *Coming soon* |
+| Light Theme |                        Dark Theme                        |
+| :---: |:--------------------------------------------------------:|
+| **Input Screen** |                     **Input Screen**                     |
+| ![Input Screen Light](screenshots/input_light.jpeg) |    ![Input Screen Dark](screenshots/input_dark.jpeg)     |
+| **Display Screen** |                    **Display Screen**                    |
+| ![Display Screen Light](screenshots/display_light.jpeg) |  ![Display Screen Dark](screenshots/display_dark.jpeg)   |
+| **Settings Screen** |                   **Settings Screen**                    |
+| ![Settings Screen Light](screenshots/settings_light.jpeg) | ![Settings Screen Dark](screenshots/settings_dark.jpeg)  |
+| **Empty State** |                     **Empty State**                      |
+| ![Empty State Light](screenshots/empty_display_light.jpeg) | ![Empty State Dark](screenshots/empty_display_dark.jpeg) |
 
 ## 🛠 Technical Stack
 

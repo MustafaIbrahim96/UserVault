@@ -31,4 +31,6 @@
     <string name="no_users_yet">لا يوجد مستخدمون بعد</string>
     <string name="add_new_user_to_start">أضف أول مستخدم للبدء</string>
     <string name="years">سنة</string>
+    <string name="back">رجوع</string>
+    <string name="change_language">تغير اللغة</string>
 </resources>
