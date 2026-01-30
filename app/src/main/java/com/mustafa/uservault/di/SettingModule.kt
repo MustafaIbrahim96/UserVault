@@ -1,8 +1,8 @@
 package com.mustafa.uservault.di
 
 import android.content.Context
-import com.mustafa.uservault.data.AppConfiguration
-import com.mustafa.uservault.data.AppConfigurator
+import com.mustafa.uservault.data.resource.AppConfiguration
+import com.mustafa.uservault.data.resource.AppConfigurator
 import com.mustafa.uservault.data.local.DataStorePreferences
 import com.mustafa.uservault.data.repository.SettingsRepositoryImpl
 import com.mustafa.uservault.domain.repository.SettingsRepository

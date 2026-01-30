@@ -2,7 +2,9 @@ package com.mustafa.uservault.ui.feature.input
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mustafa.uservault.R
 import com.mustafa.uservault.domain.model.User
+import com.mustafa.uservault.domain.repository.ResourceProvider
 import com.mustafa.uservault.domain.usecase.SaveUserUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +16,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class InputViewModel @Inject constructor(
-    private val saveUserUseCase: SaveUserUseCase
+    private val saveUserUseCase: SaveUserUseCase,
+    private val resourceProvider: ResourceProvider
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(InputUiState())
@@ -65,7 +68,7 @@ class InputViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = "Failed to save user: ${e.message}"
+                        errorMessage ="${resourceProvider.getString(R.string.failed_to_save_user)}: ${e.message}"
                     )
                 }
             }
@@ -77,29 +80,29 @@ class InputViewModel @Inject constructor(
             var isValid = true
 
             if (name.isBlank()) {
-                _uiState.update { it.copy(nameError = "Name is required") }
+                _uiState.update { it.copy(nameError = resourceProvider.getString(R.string.name_is_required)) }
                 isValid = false
             }
 
             when {
                 age.isBlank() -> {
-                    _uiState.update { it.copy(ageError = "Age is required") }
+                    _uiState.update { it.copy(ageError = resourceProvider.getString(R.string.age_is_required)) }
                     isValid = false
                 }
 
                 age.toIntOrNull()?.let { it !in 1..150 } ?: true -> {
-                    _uiState.update { it.copy(ageError = "Enter valid age (1-150)") }
+                    _uiState.update { it.copy(ageError =resourceProvider.getString(R.string.enter_a_valid_age)) }
                     isValid = false
                 }
             }
 
             if (jobTitle.isBlank()) {
-                _uiState.update { it.copy(jobTitleError = "Job title is required") }
+                _uiState.update { it.copy(jobTitleError = resourceProvider.getString(R.string.job_title_is_required)) }
                 isValid = false
             }
 
             if (gender.isBlank()) {
-                _uiState.update { it.copy(errorMessage = "Please select a gender") }
+                _uiState.update { it.copy(errorMessage =  resourceProvider.getString(R.string.please_select_gender)) }
                 isValid = false
             }
 

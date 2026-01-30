@@ -1,4 +1,33 @@
 <resources>
-    <string name="app_name" translatable="false">UserVault</string>
+    <string name="app_name">User Vault</string>
+    <string name="add_new_user">Add New User</string>
+    <string name="settings">Settings</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="language">Language</string>
+    <string name="name">Name</string>
+    <string name="age">Age</string>
+    <string name="job_title">Job Title</string>
+    <string name="gender">Gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="other">Other</string>
+    <string name="save_user">Save User</string>
+    <string name="view_all_users">View All Users</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="select_language">Select Language</string>
+    <string name="cancel">Cancel</string>
+    <string name="enter_name">Enter name</string>
     <string name="loading">Loading</string>
+    <string name="user_save_successfully">User saved successfully!</string>
+    <string name="failed_to_save_user">Failed to save user</string>
+    <string name="name_is_required">Name is required</string>
+    <string name="age_is_required">Age is required</string>
+    <string name="enter_a_valid_age">Enter valid age (1-150)</string>
+    <string name="job_title_is_required">Job title is required</string>
+    <string name="please_select_gender">Please select a gender</string>
+    <string name="all_users">All Users</string>
+    <string name="no_users_yet">No Users Yet</string>
+    <string name="add_new_user_to_start">Add your first user to get started</string>
+    <string name="years">Years</string>
 </resources>

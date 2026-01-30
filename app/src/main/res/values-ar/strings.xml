@@ -1,4 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">خزنة المستخدم</string>
+    <string name="add_new_user">إضافة مستخدم جديد</string>
+    <string name="settings">الإعدادات</string>
+    <string name="dark_mode">الوضع الداكن</string>
+    <string name="language">اللغة</string>
+    <string name="name">الاسم</string>
+    <string name="age">العمر</string>
+    <string name="job_title">المسمى الوظيفي</string>
+    <string name="gender">الجنس</string>
+    <string name="male">ذكر</string>
+    <string name="female">أنثى</string>
+    <string name="other">آخر</string>
+    <string name="save_user">حفظ المستخدم</string>
+    <string name="view_all_users">عرض جميع المستخدمين</string>
+    <string name="enabled">مفعل</string>
+    <string name="disabled">معطل</string>
+    <string name="select_language">اختر اللغة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="enter_name">أدخل الاسم</string>
     <string name="loading">تحميل</string>
+    <string name="user_save_successfully">تم حفظ المستخدم بنجاح!</string>
+    <string name="failed_to_save_user">فشل في حفظ المستخدم</string>
+    <string name="name_is_required">الاسم مطلوب</string>
+    <string name="age_is_required">العمر مطلوب</string>
+    <string name="enter_a_valid_age">أدخل عمرًا صحيحًا (1–150)</string>
+    <string name="job_title_is_required">المسمى الوظيفي مطلوب</string>
+    <string name="please_select_gender">يرجى اختيار الجنس</string>
+    <string name="all_users">جميع المستخدمين</string>
+    <string name="no_users_yet">لا يوجد مستخدمون بعد</string>
+    <string name="add_new_user_to_start">أضف أول مستخدم للبدء</string>
+    <string name="years">سنة</string>
 </resources>

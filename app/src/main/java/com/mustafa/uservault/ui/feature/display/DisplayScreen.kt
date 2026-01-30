@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -77,7 +78,7 @@ fun DisplayContent(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            IngredientText(modifier = Modifier.weight(1f), title = "All Users")
+            IngredientText(modifier = Modifier.weight(1f), title = stringResource(R.string.all_users))
         }
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -158,7 +159,7 @@ fun EmptyState(
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "No Users Yet",
+            text = stringResource(R.string.no_users_yet),
             style = Theme.textStyle.headline.medium,
             color = Theme.colors.textPrimary
         )
@@ -166,7 +167,7 @@ fun EmptyState(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Add your first user to get started",
+            text = stringResource(R.string.add_new_user_to_start),
             style = Theme.textStyle.body.medium,
             color = Theme.colors.textSecondary
         )
@@ -188,9 +189,9 @@ private fun DisplayScreenLoadingPreview() {
 @Preview(name = "Display Screen - Empty", showBackground = true)
 @Composable
 private fun DisplayScreenEmptyPreview() {
-    UserVaultTheme {
+    UserVaultTheme(isDarkTheme = true) {
         DisplayContent(
-            uiState = DisplayUiState(isEmpty = true),
+            uiState = DisplayUiState(),
             onDismissErrorMessage = {},
             onNavigateBack = {}
         )

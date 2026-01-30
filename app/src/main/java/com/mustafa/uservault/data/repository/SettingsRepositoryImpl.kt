@@ -1,7 +1,7 @@
 package com.mustafa.uservault.data.repository
 
 
-import com.mustafa.uservault.data.AppConfiguration
+import com.mustafa.uservault.data.resource.AppConfiguration
 import com.mustafa.uservault.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject

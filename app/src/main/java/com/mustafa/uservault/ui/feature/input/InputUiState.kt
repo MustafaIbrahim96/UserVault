@@ -12,3 +12,7 @@ data class InputUiState(
     val errorMessage: String? = null,
     val isSaved: Boolean = false,
 )
+
+enum class Gender {
+    Male, Female
+}
