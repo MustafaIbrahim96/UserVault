@@ -32,7 +32,7 @@ To get the project up and running, follow these steps:
 
 1.  **Clone the repository:**
     ```bash
-    git clone <your-repository-url>
+    git clone <https://github.com/MustafaIbrahim96/UserVault.git>
     ```
 2.  **Open in Android Studio:**
     Open the project in Android Studio (Iguana or newer is recommended).
