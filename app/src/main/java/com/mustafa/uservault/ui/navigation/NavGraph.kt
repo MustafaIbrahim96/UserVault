@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.mustafa.uservault.ui.feature.display.DisplayScreen
 import com.mustafa.uservault.ui.feature.input.InputScreen
+import com.mustafa.uservault.ui.feature.setting.SettingsScreen
 
 @Composable
 fun NavGraph(
@@ -23,12 +24,23 @@ fun NavGraph(
             InputScreen(
                 onNavigateToDisplay = {
                     navController.navigate(Screen.Display.route)
+                },
+                onNavigateToSettings = {
+                    navController.navigate(Screen.Setting.route)
                 }
             )
         }
 
         composable(route = Screen.Display.route) {
             DisplayScreen(
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(route = Screen.Setting.route) {
+            SettingsScreen(
                 onNavigateBack = {
                     navController.popBackStack()
                 }

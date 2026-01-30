@@ -37,6 +37,7 @@ import com.mustafa.uservault.R
 import com.mustafa.uservault.ui.designsystem.component.Button
 import com.mustafa.uservault.ui.designsystem.component.Card
 import com.mustafa.uservault.ui.designsystem.component.Icon
+import com.mustafa.uservault.ui.designsystem.component.IconButton
 import com.mustafa.uservault.ui.designsystem.component.IngredientText
 import com.mustafa.uservault.ui.designsystem.component.LoadingIcon
 import com.mustafa.uservault.ui.designsystem.component.OutlinedButton
@@ -52,6 +53,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun InputScreen(
     onNavigateToDisplay: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     viewModel: InputViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -64,6 +66,7 @@ fun InputScreen(
         onGenderSelected = viewModel::onGenderSelected,
         onSaveUser = viewModel::saveUser,
         onNavigateToDisplay = onNavigateToDisplay,
+        onNavigateToSettings = onNavigateToSettings,
         onDismissErrorMessage = viewModel::dismissErrorMessage,
         onDismissSuccessMessage = viewModel::dismissSuccessMessage
 
@@ -79,6 +82,7 @@ fun InputContent(
     onGenderSelected: (String) -> Unit,
     onSaveUser: () -> Unit,
     onNavigateToDisplay: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     onDismissErrorMessage: () -> Unit,
     onDismissSuccessMessage: () -> Unit,
     modifier: Modifier = Modifier
@@ -105,6 +109,13 @@ fun InputContent(
                 .padding(bottom = 16.dp),
             horizontalArrangement = Arrangement.End
         ) {
+            IconButton(onClick = onNavigateToSettings) {
+                Icon(
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_setting),
+                    contentDescription = "Settings",
+                    tint = Theme.colors.textPrimary
+                )
+            }
             ThemeSwitch()
         }
         IngredientText(
@@ -296,7 +307,7 @@ fun InputContent(
 @Composable
 private fun InputScreenPreview() {
     UserVaultTheme(isDarkTheme = false) {
-        InputScreen(onNavigateToDisplay = {})
+        InputScreen(onNavigateToDisplay = {}, onNavigateToSettings = {})
     }
 }
 
@@ -314,6 +325,7 @@ private fun InputScreenLoadingPreview() {
             onNavigateToDisplay = { },
             onDismissErrorMessage = { },
             onDismissSuccessMessage = { },
+            onNavigateToSettings = {}
         )
     }
 }
@@ -322,7 +334,7 @@ private fun InputScreenLoadingPreview() {
 @Composable
 private fun InputScreenDarkPreview() {
     UserVaultTheme(isDarkTheme = true) {
-        InputScreen(onNavigateToDisplay = {})
+        InputScreen(onNavigateToDisplay = {}, onNavigateToSettings = {})
     }
 }
 
