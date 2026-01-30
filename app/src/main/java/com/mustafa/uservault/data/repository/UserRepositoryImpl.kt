@@ -1,4 +1,4 @@
-package com.mustafa.uservault.data.repositoryImpl
+package com.mustafa.uservault.data.repository
 
 import com.mustafa.uservault.data.datasource.UserLocalDataSource
 import com.mustafa.uservault.data.mapper.toDomainList

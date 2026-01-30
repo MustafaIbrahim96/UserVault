@@ -1,6 +1,6 @@
 package com.mustafa.uservault.di
 
-import com.mustafa.uservault.data.repositoryImpl.UserRepositoryImpl
+import com.mustafa.uservault.data.repository.UserRepositoryImpl
 import com.mustafa.uservault.domain.repository.UserRepository
 import dagger.Binds
 import dagger.Module

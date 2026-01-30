@@ -1,0 +1,83 @@
+package com.mustafa.uservault.data.local
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.runBlocking
+import javax.inject.Inject
+
+class DataStorePreferences @Inject constructor(
+    private val context: Context
+) {
+    private val Context.preferencesDataStore: DataStore<Preferences> by preferencesDataStore(
+        PREFERENCES_FILE_NAME
+    )
+    private val prefDataStore = context.preferencesDataStore
+
+    suspend fun writeLong(key: String, value: Long) {
+        prefDataStore.edit { preferences ->
+            preferences[longPreferencesKey(key)] = value
+        }
+    }
+
+    suspend fun readLong(key: String): Long? {
+        return prefDataStore.data.firstOrNull()?.get(longPreferencesKey(key))
+    }
+
+    suspend fun writeString(key: String, value: String) {
+        prefDataStore.edit { preferences ->
+            preferences[stringPreferencesKey(key)] = value
+        }
+    }
+
+    fun readBooleanFlow(key: String): Flow<Boolean?> {
+        return prefDataStore.data.map { preferences ->
+            preferences[booleanPreferencesKey(key)]
+        }
+    }
+
+    fun readStringFlow(key: String): Flow<String?> {
+        return prefDataStore.data.map { preferences ->
+            preferences[stringPreferencesKey(key)]
+        }
+    }
+
+    fun readString(key: String): String? {
+        return runBlocking { prefDataStore.data.map { it[stringPreferencesKey(key)] }.first() }
+    }
+
+    suspend fun writeBoolean(key: String, value: Boolean) {
+        prefDataStore.edit { preferences ->
+            preferences[booleanPreferencesKey(key)] = value
+        }
+    }
+
+    fun readBoolean(key: String): Boolean? {
+        return runBlocking {
+            prefDataStore.data.map { preferences ->
+                preferences[booleanPreferencesKey(key)]
+            }.first()
+        }
+    }
+
+    suspend fun remove(key: String) {
+        prefDataStore.edit { preferences ->
+            preferences.remove(stringPreferencesKey(key))
+            preferences.remove(longPreferencesKey(key))
+            preferences.remove(booleanPreferencesKey(key))
+        }
+    }
+
+    companion object {
+        private const val PREFERENCES_FILE_NAME = "user_vault_preferences"
+    }
+}
