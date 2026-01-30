@@ -1,9 +1,7 @@
 package com.mustafa.uservault.data.repository
 
-import android.content.res.Configuration
-import android.content.res.Resources
 import com.google.common.truth.Truth.assertThat
-import com.mustafa.uservault.data.local.DataStorePreferences
+import com.mustafa.uservault.data.AppConfiguration
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -11,7 +9,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.Mock
-import org.mockito.Mockito.mockStatic
 import org.mockito.junit.jupiter.MockitoExtension
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
@@ -20,33 +17,27 @@ import org.mockito.kotlin.whenever
 class SettingsRepositoryImplTest {
 
     @Mock
-    private lateinit var dataStorePreferences: DataStorePreferences
-
-    @Mock
-    private lateinit var mockResources: Resources
-
-    @Mock
-    private lateinit var mockConfiguration: Configuration
+    private lateinit var appConfiguration: AppConfiguration
 
     private lateinit var settingsRepository: SettingsRepositoryImpl
 
     @BeforeEach
     fun setup() {
-        settingsRepository = SettingsRepositoryImpl(dataStorePreferences)
+        settingsRepository = SettingsRepositoryImpl(appConfiguration)
     }
 
     @Test
     fun `isDarkMode should return saved dark mode value when exists`() = runTest {
         // Given
         val savedDarkMode = true
-        whenever(dataStorePreferences.readBooleanFlow("dark_mode"))
+        whenever(appConfiguration.isDarkMode())
             .thenReturn(flowOf(savedDarkMode))
 
         // When
         val result = settingsRepository.isDarkMode().first()
 
         // Then
-        verify(dataStorePreferences).readBooleanFlow("dark_mode")
+        verify(appConfiguration).isDarkMode()
         assertThat(result).isTrue()
     }
 
@@ -54,63 +45,33 @@ class SettingsRepositoryImplTest {
     fun `isDarkMode should return false when saved value is false`() = runTest {
         // Given
         val savedDarkMode = false
-        whenever(dataStorePreferences.readBooleanFlow("dark_mode"))
+        whenever(appConfiguration.isDarkMode())
             .thenReturn(flowOf(savedDarkMode))
 
         // When
         val result = settingsRepository.isDarkMode().first()
 
         // Then
-        verify(dataStorePreferences).readBooleanFlow("dark_mode")
+        verify(appConfiguration).isDarkMode()
         assertThat(result).isFalse()
     }
 
     @Test
-    fun `isDarkMode should return system dark mode when no saved value exists and system is in dark mode`() =
-        runTest {
-            // Given
-            whenever(dataStorePreferences.readBooleanFlow("dark_mode"))
-                .thenReturn(flowOf(null))
+    fun `isDarkMode should delegate to appConfiguration`() = runTest {
+        // Given
+        whenever(appConfiguration.isDarkMode())
+            .thenReturn(flowOf(true))
 
-            mockStatic(Resources::class.java).use { resourcesMock ->
-                resourcesMock.`when`<Resources> { Resources.getSystem() }
-                    .thenReturn(mockResources)
-                whenever(mockResources.configuration).thenReturn(mockConfiguration)
-                mockConfiguration.uiMode = Configuration.UI_MODE_NIGHT_YES
+        // When
+        val result = settingsRepository.isDarkMode().first()
 
-                // When
-                val result = settingsRepository.isDarkMode().first()
-
-                // Then
-                verify(dataStorePreferences).readBooleanFlow("dark_mode")
-                assertThat(result).isTrue()
-            }
-        }
+        // Then
+        verify(appConfiguration).isDarkMode()
+        assertThat(result).isTrue()
+    }
 
     @Test
-    fun `isDarkMode should return system light mode when no saved value exists and system is in light mode`() =
-        runTest {
-            // Given
-            whenever(dataStorePreferences.readBooleanFlow("dark_mode"))
-                .thenReturn(flowOf(null))
-
-            mockStatic(Resources::class.java).use { resourcesMock ->
-                resourcesMock.`when`<Resources> { Resources.getSystem() }
-                    .thenReturn(mockResources)
-                whenever(mockResources.configuration).thenReturn(mockConfiguration)
-                mockConfiguration.uiMode = Configuration.UI_MODE_NIGHT_NO
-
-                // When
-                val result = settingsRepository.isDarkMode().first()
-
-                // Then
-                verify(dataStorePreferences).readBooleanFlow("dark_mode")
-                assertThat(result).isFalse()
-            }
-        }
-
-    @Test
-    fun `saveDarkMode should call dataStore writeBoolean with true`() = runTest {
+    fun `saveDarkMode should call appConfiguration saveDarkMode with true`() = runTest {
         // Given
         val darkModeEnabled = true
 
@@ -118,11 +79,11 @@ class SettingsRepositoryImplTest {
         settingsRepository.saveDarkMode(darkModeEnabled)
 
         // Then
-        verify(dataStorePreferences).writeBoolean("dark_mode", darkModeEnabled)
+        verify(appConfiguration).saveDarkMode(darkModeEnabled)
     }
 
     @Test
-    fun `saveDarkMode should call dataStore writeBoolean with false`() = runTest {
+    fun `saveDarkMode should call appConfiguration saveDarkMode with false`() = runTest {
         // Given
         val darkModeEnabled = false
 
@@ -130,14 +91,14 @@ class SettingsRepositoryImplTest {
         settingsRepository.saveDarkMode(darkModeEnabled)
 
         // Then
-        verify(dataStorePreferences).writeBoolean("dark_mode", darkModeEnabled)
+        verify(appConfiguration).saveDarkMode(darkModeEnabled)
     }
 
     @Test
-    fun `isDarkMode flow should emit multiple values when dataStore emits multiple values`() =
+    fun `isDarkMode flow should emit multiple values when appConfiguration emits multiple values`() =
         runTest {
             // Given
-            whenever(dataStorePreferences.readBooleanFlow("dark_mode"))
+            whenever(appConfiguration.isDarkMode())
                 .thenReturn(flowOf(true, false, true))
 
             // When

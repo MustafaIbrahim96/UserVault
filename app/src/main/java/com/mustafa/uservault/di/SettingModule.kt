@@ -1,6 +1,8 @@
 package com.mustafa.uservault.di
 
 import android.content.Context
+import com.mustafa.uservault.data.AppConfiguration
+import com.mustafa.uservault.data.AppConfigurator
 import com.mustafa.uservault.data.local.DataStorePreferences
 import com.mustafa.uservault.data.repository.SettingsRepositoryImpl
 import com.mustafa.uservault.domain.repository.SettingsRepository
@@ -14,6 +16,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object SettingModule {
+
     @Provides
     @Singleton
     fun provideDataStorePreferences(
@@ -24,9 +27,17 @@ object SettingModule {
 
     @Provides
     @Singleton
-    fun provideSettingsRepository(
+    fun provideAppConfiguration(
         dataStorePreferences: DataStorePreferences
+    ): AppConfiguration {
+        return AppConfigurator(dataStorePreferences)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSettingsRepository(
+        appConfiguration: AppConfiguration
     ): SettingsRepository {
-        return SettingsRepositoryImpl(dataStorePreferences)
+        return SettingsRepositoryImpl(appConfiguration)
     }
 }
