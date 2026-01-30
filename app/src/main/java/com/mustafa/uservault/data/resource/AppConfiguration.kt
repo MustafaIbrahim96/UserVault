@@ -1,4 +1,4 @@
-package com.mustafa.uservault.data
+package com.mustafa.uservault.data.resource
 
 import android.content.res.Configuration
 import android.content.res.Resources

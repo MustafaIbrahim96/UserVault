@@ -28,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -47,7 +48,6 @@ import com.mustafa.uservault.ui.designsystem.theme.Theme
 import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
 import com.mustafa.uservault.ui.feature.input.component.GenderOption
 import com.mustafa.uservault.ui.feature.input.component.InputTextField
-import com.mustafa.uservault.ui.feature.input.component.ThemeSwitch
 import kotlinx.coroutines.delay
 
 @Composable
@@ -112,15 +112,14 @@ fun InputContent(
             IconButton(onClick = onNavigateToSettings) {
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.ic_setting),
-                    contentDescription = "Settings",
+                    contentDescription = stringResource(R.string.settings),
                     tint = Theme.colors.textPrimary
                 )
             }
-            ThemeSwitch()
         }
         IngredientText(
             modifier = Modifier.padding(vertical = 24.dp),
-            title = "Add New User"
+            title = stringResource(R.string.add_new_user)
         )
 
         Card(
@@ -133,8 +132,8 @@ fun InputContent(
                 InputTextField(
                     value = uiState.name,
                     onValueChange = onNameChanged,
-                    textLabel = "Name",
-                    textPlaceholder = "Enter your name",
+                    textLabel = stringResource(R.string.name),
+                    textPlaceholder = stringResource(R.string.name),
                     isError = uiState.nameError != null,
                     isEnable = !uiState.isLoading,
                     supportingText = uiState.nameError,
@@ -148,8 +147,8 @@ fun InputContent(
                 InputTextField(
                     value = uiState.age,
                     onValueChange = onAgeChanged,
-                    textLabel = "Age",
-                    textPlaceholder = "Enter your age",
+                    textLabel = stringResource(R.string.age),
+                    textPlaceholder = stringResource(R.string.age),
                     isError = uiState.ageError != null,
                     isEnable = !uiState.isLoading,
                     supportingText = uiState.ageError,
@@ -163,8 +162,8 @@ fun InputContent(
                 InputTextField(
                     value = uiState.jobTitle,
                     onValueChange = onJobTitleChanged,
-                    textLabel = "Job Title",
-                    textPlaceholder = "Enter job title",
+                    textLabel = stringResource(R.string.job_title),
+                    textPlaceholder = stringResource(R.string.job_title),
                     isError = uiState.jobTitleError != null,
                     isEnable = !uiState.isLoading,
                     supportingText = uiState.jobTitleError,
@@ -177,7 +176,7 @@ fun InputContent(
                     })
 
                 Text(
-                    text = "Gender",
+                    text = stringResource(R.string.gender),
                     style = Theme.textStyle.title.small,
                     color = Theme.colors.textPrimary,
                     modifier = Modifier.padding(top = 8.dp)
@@ -188,21 +187,15 @@ fun InputContent(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     GenderOption(
-                        text = "Male",
-                        selected = uiState.gender == "Male",
-                        onClick = { onGenderSelected("Male") },
+                        text = stringResource(R.string.male),
+                        selected = uiState.gender == Gender.Male.name,
+                        onClick = { onGenderSelected(Gender.Male.name) },
                         enabled = !uiState.isLoading
                     )
                     GenderOption(
-                        text = "Female",
-                        selected = uiState.gender == "Female",
-                        onClick = { onGenderSelected("Female") },
-                        enabled = !uiState.isLoading
-                    )
-                    GenderOption(
-                        text = "Other",
-                        selected = uiState.gender == "Other",
-                        onClick = { onGenderSelected("Other") },
+                        text = stringResource(R.string.female),
+                        selected = uiState.gender == Gender.Female.name,
+                        onClick = { onGenderSelected(Gender.Female.name) },
                         enabled = !uiState.isLoading
                     )
                 }
@@ -233,7 +226,7 @@ fun InputContent(
                         tint = Theme.colors.buttonPrimaryContent
                     )
                     Text(
-                        "Save User",
+                        stringResource(R.string.save_user),
                         style = Theme.textStyle.title.medium,
                         color = Theme.colors.buttonPrimaryContent
                     )
@@ -256,7 +249,7 @@ fun InputContent(
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
-                "View All Users",
+                stringResource(R.string.view_all_users),
                 style = Theme.textStyle.title.medium,
                 color = if (!uiState.isLoading) Theme.colors.buttonSecondaryContent
                 else Theme.colors.buttonDisabledContent
@@ -286,7 +279,7 @@ fun InputContent(
                         tint = Theme.colors.success
                     )
                     Text(
-                        text = "User saved successfully!",
+                        text = stringResource(R.string.user_save_successfully),
                         modifier = Modifier.padding(start = 8.dp),
                         color = Theme.colors.success,
                         style = Theme.textStyle.body.medium

@@ -1,7 +1,7 @@
 package com.mustafa.uservault.data.repository
 
 import com.google.common.truth.Truth.assertThat
-import com.mustafa.uservault.data.AppConfiguration
+import com.mustafa.uservault.data.resource.AppConfiguration
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest

@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import com.google.common.truth.Truth.assertThat
 import com.mustafa.uservault.data.local.DataStorePreferences
+import com.mustafa.uservault.data.resource.AppConfigurator
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest

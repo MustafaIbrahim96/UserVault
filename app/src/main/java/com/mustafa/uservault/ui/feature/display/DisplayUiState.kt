@@ -6,5 +6,7 @@ data class DisplayUiState(
     val users: List<UserUiModel> = emptyList(),
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
-    val isEmpty: Boolean = false
-)
+){
+    val isEmpty: Boolean
+        get() = !isLoading && users.isEmpty()
+}

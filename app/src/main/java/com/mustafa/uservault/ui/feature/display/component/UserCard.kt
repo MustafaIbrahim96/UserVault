@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -25,6 +26,7 @@ import com.mustafa.uservault.ui.designsystem.component.Icon
 import com.mustafa.uservault.ui.designsystem.component.Text
 import com.mustafa.uservault.ui.designsystem.theme.Theme
 import com.mustafa.uservault.ui.designsystem.theme.UserVaultTheme
+import com.mustafa.uservault.ui.feature.input.Gender
 import com.mustafa.uservault.ui.model.UserUiModel
 
 @Composable
@@ -109,7 +111,7 @@ fun UserCard(
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = "${user.age} years",
+                            text = "${user.age} ${stringResource(R.string.years)}",
                             style = Theme.textStyle.body.small,
                             color = Theme.colors.textSecondary
                         )
@@ -121,8 +123,8 @@ fun UserCard(
                     ) {
                         Icon(
                             imageVector = ImageVector.vectorResource(
-                                if (user.gender == "Male") R.drawable.ic_male
-                                else if (user.gender == "Female") R.drawable.ic_female
+                                if (user.gender == Gender.Male.name) R.drawable.ic_male
+                                else if (user.gender == Gender.Female.name) R.drawable.ic_female
                                 else R.drawable.ic_person
                             ),
                             contentDescription = null,
@@ -130,7 +132,8 @@ fun UserCard(
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = user.gender,
+                            text = if (user.gender == Gender.Female.name) stringResource(R.string.female)
+                            else  stringResource(R.string.male),
                             style = Theme.textStyle.body.small,
                             color = Theme.colors.textSecondary
                         )
@@ -151,7 +154,7 @@ private fun UserCardPreview() {
                 name = "Ahmed Mohamed",
                 age = "28",
                 jobTitle = "Senior Android Developer",
-                gender = "Male"
+                gender = Gender.Male.name
             )
         )
     }
@@ -167,7 +170,7 @@ private fun UserCardFemalePreview() {
                 name = "Sara Ahmed",
                 age = "25",
                 jobTitle = "UI/UX Designer",
-                gender = "Female"
+                gender = Gender.Female.name
             )
         )
     }
