@@ -14,6 +14,19 @@ UserVault is a modern Android application built to showcase best practices in na
 -   **Unit Testing**: Comprehensive unit tests are included to ensure the business logic is reliable and bug-free.
 -   **Dependency Injection**: Uses Hilt for efficient dependency injection throughout the app.
 
+## 📸 Screenshots
+
+| Light Theme | Dark Theme |
+| :---: | :---: |
+| **Input Screen** | **Input Screen** |
+| ![Input Screen Light](screenshots/input_light.png) | ![Input Screen Dark](screenshots/input_dark.png) |
+| **Display Screen** | **Display Screen** |
+| ![Display Screen Light](screenshots/display_light.png) | ![Display Screen Dark](screenshots/display_dark.png) |
+| **Settings Screen** | **Settings Screen** |
+| ![Settings Screen Light](screenshots/settings_light.png) | ![Settings Screen Dark](screenshots/settings_dark.png) |
+| **Empty State** | **Empty State** |
+| ![Empty State Light](screenshots/empty_state.jpg) | *Coming soon* |
+
 ## 🛠 Technical Stack
 
 -   **Framework**: Android Native
@@ -32,7 +45,7 @@ To get the project up and running, follow these steps:
 
 1.  **Clone the repository:**
     ```bash
-    git clone <https://github.com/MustafaIbrahim96/UserVault.git>
+    git clone https://github.com/MustafaIbrahim96/UserVault.git
     ```
 2.  **Open in Android Studio:**
     Open the project in Android Studio (Iguana or newer is recommended).
